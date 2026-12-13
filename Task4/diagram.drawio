@@ -1,0 +1,62 @@
+<mxfile host="65bd71144e">
+    <diagram name="Диаграмма автоматизации развертывания" id="deploy-diagram">
+        <mxGraphModel dx="987" dy="984" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="760" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="tNbkQs0MJ4blF3C0ahuZ-1" parent="1" style="whiteSpace=wrap;html=1;strokeColor=none;" value="" vertex="1">
+                    <mxGeometry height="660" width="1258" x="4" y="12" as="geometry"/>
+                </mxCell>
+                <mxCell id="tf_cli" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;fontStyle=1;" value="Terraform&#xa;init / plan / apply" vertex="1">
+                    <mxGeometry height="70" width="170" x="16" y="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="cloud_group" parent="1" style="rounded=1;arcSize=4;dashed=1;strokeColor=#777777;fillColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=2;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;" value="Управляется Terraform" vertex="1">
+                    <mxGeometry height="390" width="1000" x="250" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="vpc" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;" value="VPC-сеть + подсети&#xa;public / private" vertex="1">
+                    <mxGeometry height="80" width="220" x="280" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="nat" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;" value="NAT-шлюз +&#xa;таблица маршрутов" vertex="1">
+                    <mxGeometry height="80" width="220" x="540" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="sg" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;" value="Группы&#xa;безопасности" vertex="1">
+                    <mxGeometry height="80" width="220" x="800" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="vm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;" value="VM: портал, шина, витрина, ИИ&#xa;(yandex_compute_instance)" vertex="1">
+                    <mxGeometry height="100" width="220" x="280" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="disk" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;fontSize=12;" value="Диск витрины +&#xa;ежедневные снапшоты" vertex="1">
+                    <mxGeometry height="80" width="220" x="540" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="pg" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;" value="Managed PostgreSQL&#xa;(аналитическая витрина)" vertex="1">
+                    <mxGeometry height="80" width="220" x="800" y="200" as="geometry"/>
+                </mxCell>
+                <mxCell id="manual_group" parent="1" style="rounded=1;arcSize=4;dashed=1;strokeColor=#777777;fillColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=2;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;" value="Разворачивается вручную (вне Terraform)" vertex="1">
+                    <mxGeometry height="200" width="1000" x="250" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="m_keys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;dashed=1;" value="SSH-ключи и пароли&#xa;создаются вручную,&#xa;в репозиторий не попадают" vertex="1">
+                    <mxGeometry height="90" width="290" x="280" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="m_apps" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;dashed=1;" value="Настройка ПО на VM:&#xa;Ansible / SSH" vertex="1">
+                    <mxGeometry height="90" width="290" x="590" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="m_dns" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;dashed=1;" value="Домен, DNS и TLS-сертификаты" vertex="1">
+                    <mxGeometry height="90" width="290" x="900" y="520" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="tf_cli" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;elbow=vertical;fontSize=11;" target="cloud_group" value="управляет ресурсами">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="115" y="215" as="sourcePoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="m_apps" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;elbow=vertical;fontSize=11;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="vm" value="настройка ПО после создания">
+                    <mxGeometry relative="1" x="-0.3522" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="735" y="430.5"/>
+                            <mxPoint x="390" y="430.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

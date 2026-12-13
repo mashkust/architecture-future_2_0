@@ -1,0 +1,121 @@
+<mxfile host="65bd71144e">
+    <diagram name="DFD — потоки данных между доменами" id="dfd-domains">
+        <mxGraphModel dx="446" dy="274" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="750" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="rBZMwEw3RGwsruMdIh4u-2" parent="1" style="whiteSpace=wrap;html=1;strokeColor=none;" value="" vertex="1">
+                    <mxGeometry height="825" width="1580" x="10" y="15" as="geometry"/>
+                </mxCell>
+                <mxCell id="title" parent="1" style="text;html=1;fontSize=15;fontStyle=1;align=left;" value="DFD To-Be: потоки данных между доменами и аналитическим контуром" vertex="1">
+                    <mxGeometry height="30" width="760" x="30" y="15" as="geometry"/>
+                </mxCell>
+                <mxCell id="k1" parent="1" style="rounded=1;arcSize=4;dashed=1;strokeColor=#777777;fillColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=2;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;" value="Операционный контур: домены и доменная шина (события/API)" vertex="1">
+                    <mxGeometry height="600" width="730" x="310" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="k2" parent="1" style="rounded=1;arcSize=4;dashed=1;strokeColor=#777777;fillColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=2;verticalAlign=top;align=left;spacingLeft=8;spacingTop=4;" value="Аналитический контур: ETL → витрина / Data Lake" vertex="1">
+                    <mxGeometry height="600" width="500" x="1070" y="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="bizuser" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;align=center;" value="Бизнес-пользователь" vertex="1">
+                    <mxGeometry height="140" width="200" x="30" y="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="patient" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;align=center;" value="Пациент" vertex="1">
+                    <mxGeometry height="140" width="200" x="30" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="bi" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;fillColor=#6C6477;strokeColor=#4D4D4D;fontColor=#ffffff;align=center;" value="BI-аналитик" vertex="1">
+                    <mxGeometry height="140" width="200" x="1150" y="690" as="geometry"/>
+                </mxCell>
+                <mxCell id="clinic" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;" value="Домен «Клиника»&#xa;медкарты, приёмы, операционный учёт" vertex="1">
+                    <mxGeometry height="100" width="250" x="350" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="ai" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;" value="Домен «ИИ-сервисы»&#xa;анализ медданных (Python)" vertex="1">
+                    <mxGeometry height="100" width="250" x="350" y="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="partners" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;dashed=1;" value="Домен «Партнёры»&#xa;фармацевтика, электроника (будущее)" vertex="1">
+                    <mxGeometry height="100" width="250" x="350" y="370" as="geometry"/>
+                </mxCell>
+                <mxCell id="fintech" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontSize=12;" value="Домен «Финтех»&#xa;счета, кредиты, платежи (Golang/Java)" vertex="1">
+                    <mxGeometry height="100" width="250" x="350" y="510" as="geometry"/>
+                </mxCell>
+                <mxCell id="bus" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;" value="Доменная шина:&#xa;события + API-шлюз (вместо ESB)" vertex="1">
+                    <mxGeometry height="140" width="240" x="720" y="285" as="geometry"/>
+                </mxCell>
+                <mxCell id="etl" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=12;" value="ETL/ELT:&#xa;загрузка + трансформация&#xa;(без бизнес-логики)" vertex="1">
+                    <mxGeometry height="130" width="210" x="1160" y="285" as="geometry"/>
+                </mxCell>
+                <mxCell id="vitrina" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;fontSize=12;" value="Витрина данных&#xa;(DWH/Lakehouse):&#xa;только немедицинские агрегаты" vertex="1">
+                    <mxGeometry height="130" width="300" x="1120" y="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="datalake" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;fontSize=12;" value="Data Lake (S3):&#xa;сырые данные для аналитики" vertex="1">
+                    <mxGeometry height="90" width="300" x="1120" y="460" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="patient" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=0.98;exitY=0.471;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;" target="clinic" value="жалобы, визит, документы">
+                    <mxGeometry relative="1" x="-0.1342" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="clinic" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="ai" value="медданные на анализ">
+                    <mxGeometry relative="1" y="5" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="ai" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="clinic" value="результаты ИИ-анализа">
+                    <mxGeometry relative="1" x="-0.5" y="-2" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="clinic" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;" target="bus" value="операционные данные клиники">
+                    <mxGeometry relative="1" x="0.1809" y="21" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="patient" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=0.99;exitY=0.857;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;" target="fintech" value="платежи, кредитные заявки">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="5" y="30" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="fintech" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.15;entryY=0.9;entryDx=0;entryDy=0;" target="bus" value="события и API домена">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="32" y="9" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="partners" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="bus" value="события/API">
+                    <mxGeometry relative="1" x="-0.255" y="24" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="bus" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="etl" value="аналитические события доменов">
+                    <mxGeometry relative="1" x="-0.0006" y="-2" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="etl" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="vitrina" value="агрегаты в витрину (без бизнес-логики)">
+                    <mxGeometry relative="1" x="-0.3517" y="-24" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="etl" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="datalake" value="сырые данные (S3)">
+                    <mxGeometry relative="1" x="-0.12" y="-6" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="bizuser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=blockThin;fontSize=10;fontColor=#404040;endFill=1;exitX=0.973;exitY=0.487;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;" target="vitrina" value="запрос отчёта">
+                    <mxGeometry relative="1" x="-0.8187" y="25" as="geometry">
+                        <mxPoint as="offset"/>
+                        <Array as="points">
+                            <mxPoint x="224.6" y="140"/>
+                            <mxPoint x="285" y="140"/>
+                            <mxPoint x="285" y="70"/>
+                            <mxPoint x="1150" y="70"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e12" edge="1" parent="1" source="bi" style="endArrow=blockThin;html=1;fontSize=10;fontColor=#404040;endFill=1;entryX=0.427;entryY=1.003;entryDx=0;entryDy=0;entryPerimeter=0;" target="datalake" value="запросы к сырым данным">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="2" y="17" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
